@@ -1,18 +1,55 @@
 # Adaptive Spatial Information Flow via Dynamic Feature Relocation for Unified Image Restoration (ASIF-IR)
 
+> [!NOTE]
+> **Release Plan:** Full source code (network/DFR implementation, training/inference scripts, and configurations) and pre-trained checkpoints for all five benchmarks will be publicly released upon acceptance.
+> **Release Plan:** Full source code (model architecture, training/inference scripts, and configurations) and pre-trained checkpoints for all five benchmarks will be publicly released upon acceptance.
+>
+> During peer review, this repository hosts the standard benchmark training/evaluation protocols together with the quantitative tables and downloadable visual restoration results for **Tables I–V** to enable numerical and qualitative cross-checking.
+
 ---
 
-## 📊 Benchmark Results and Download URLs
+## Release and Update Plan
 
-Download links for each dataset's full restoration visual results are provided below.
+- [✅] Quantitative benchmark tables and downloadable visual restoration results (**Tables I–V**) for cross-checking
+- [✅] Network architecture overview and high-level DFR / training configuration summary
+- [ ] Complete ASIF-IR and DFR module source code *(upon acceptance)*
+- [ ] Training, evaluation, and complexity benchmarking scripts with per-setting configs *(upon acceptance)*
+- [✅] Standard training and evaluation benchmark protocols across all five settings
+- [ ] Complete model source code and configuration files *(upon acceptance)*
+- [ ] Training, evaluation, and complexity benchmarking scripts *(upon acceptance)*
+- [ ] Pre-trained model weights for all five benchmark settings *(upon acceptance)*
+- [ ] Environment setup and step-by-step reproduction guide *(upon acceptance)*
 
-| Benchmark Setting | Evaluation Tasks / Datasets | Restoration Results Download |
-|:---|:---|:---:|
-| **3-Task All-in-One** | Denoising (CBSD68), Dehazing (SOTS), Deraining (Rain100L) | [📥 Download Results](https://drive.google.com/file/d/185b_yamUaJDdlLtd2IG0CIvVrfTgA8wq/view?usp=sharing) |
-| **5-Task All-in-One** | Denoising, Dehazing, Deraining, Deblurring (GoPro), Low-Light (LOL) | [📥 Download Results](https://drive.google.com/file/d/1iti0Dha5OvAg1iIPfUIB6hC28-eUrhy7/view?usp=sharing) |
-| **CDD11** | 11 Single, Double, and Triple Multi-degradation Combinations | [📥 Download Results](https://drive.google.com/file/d/159J0hClE_OJLEERdcElQG00qTj7ES9Hp/view?usp=sharing) |
-| **AllWeather** | Snow100K-S, Snow100K-L, Outdoor-Rain, RainDrop | [📥 Download Results](https://drive.google.com/file/d/1qqR_3kTTiVuQ-hghXKdhU6M2u2bBxK_V/view?usp=sharing) |
-| **WeatherBench** | Real-world Dehazing, Deraining, Desnowing | [📥 Download Results](https://drive.google.com/file/d/1SSlyNbyI18FiIMLfKcPvZCkZ_g8DakkE/view?usp=sharing) |
+---
+
+
+## Training and Evaluation Setup (All 5 Settings)
+
+Consistent with prior all-in-one image restoration protocols, a **separate model** is trained for each benchmark setting using its designated training split.
+
+| Paper Table | Benchmark Setting | Training / Eval Datasets | Schedule | Batch / Crop / Aug. | Optimizer & LR | Loss Function | Metrics |
+|:---:|:---|:---|:---|:---|:---|:---|:---|
+| **Table I** | 3-Task All-in-One | Denoising: BSD400 + WED → CBSD68 (`σ ∈ {15, 25, 50}`); Dehazing: RESIDE → SOTS outdoor; Deraining: Rain100L | 120 epochs (MoCE-IR protocol) | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | `L₁` (spatial + frequency domains) | PSNR / SSIM |
+| **Table II** | 5-Task All-in-One | 3-Task (`σ=25` for denoising) + Deblurring: GoPro + Low-Light: LOL (InstructIR protocol) | 120 epochs (MoCE-IR protocol) | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | `L₁` (spatial + frequency domains) | PSNR / SSIM |
+| **Table III** | CDD11 Composite | 11 categories: 4 single (`l, h, r, s`), 5 double, 2 triple (OneRestore protocol) | 150 epochs (MoCE-IR protocol) | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | `L₁` (spatial + frequency domains) | PSNR / SSIM |
+| **Table IV** | All-Weather | Snow100K (eval: S, L), RainDrop, Outdoor-Rain (TransWeather / Histoformer protocol) | 300,000 iterations (Histoformer protocol) | Following Histoformer experimental setup | Following Histoformer experimental setup | `L₁` (spatial + frequency domains) | PSNR / SSIM |
+| **Table V** | Real-World WeatherBench | 41,402 train / 600 test real-world images (dehazing, deraining, desnowing) | Same training configuration as MoCE-IR-protocol settings | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | `L₁` (spatial + frequency domains) | PSNR / SSIM / LPIPS |
+
+- **Framework & Hardware:** All experiments are implemented in **PyTorch** and run on **NVIDIA RTX 4090** GPUs.
+
+---
+
+## 📊 Benchmark Verification (Tables I–V)
+
+Download links for each benchmark's full restoration visual results are provided below for numerical and qualitative cross-checking.
+
+| Paper Table | Benchmark Setting | Evaluation Tasks / Datasets | Restoration Results Download |
+|:---:|:---|:---|:---:|
+| **Table I** | **3-Task All-in-One** | Denoising (CBSD68), Dehazing (SOTS), Deraining (Rain100L) | [📥 Download Results](https://drive.google.com/file/d/185b_yamUaJDdlLtd2IG0CIvVrfTgA8wq/view?usp=sharing) |
+| **Table II** | **5-Task All-in-One** | Denoising, Dehazing, Deraining, Deblurring (GoPro), Low-Light (LOL) | [📥 Download Results](https://drive.google.com/file/d/1iti0Dha5OvAg1iIPfUIB6hC28-eUrhy7/view?usp=sharing) |
+| **Table III** | **CDD11** | 11 Single, Double, and Triple Multi-degradation Combinations | [📥 Download Results](https://drive.google.com/file/d/159J0hClE_OJLEERdcElQG00qTj7ES9Hp/view?usp=sharing) |
+| **Table IV** | **AllWeather** | Snow100K-S, Snow100K-L, Outdoor-Rain, RainDrop | [📥 Download Results](https://drive.google.com/file/d/1qqR_3kTTiVuQ-hghXKdhU6M2u2bBxK_V/view?usp=sharing) |
+| **Table V** | **WeatherBench** | Real-world Dehazing, Deraining, Desnowing | [📥 Download Results](https://drive.google.com/file/d/1SSlyNbyI18FiIMLfKcPvZCkZ_g8DakkE/view?usp=sharing) |
 
 ---
 
@@ -60,9 +97,6 @@ Download links for each dataset's full restoration visual results are provided b
 | ASIF-IR (Ours) | 2026 | 26.31 / 0.785 / 0.318 | 38.84 / 0.966 / 0.157 | 31.26 / 0.895 / 0.155 | 32.14 / 0.882 / 0.210 | 
 
 ---
-
-
-
 
 ## 📑 Citation
 
