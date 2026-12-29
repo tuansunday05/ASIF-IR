@@ -27,15 +27,13 @@
 
 Consistent with prior all-in-one image restoration protocols, a **separate model** is trained for each benchmark setting using its designated training split.
 
-| Paper Table | Benchmark Setting | Training / Eval Datasets | Schedule | Batch / Crop / Aug. | Optimizer & LR | Loss Function | Metrics |
-|:---:|:---|:---|:---|:---|:---|:---|:---|
-| **Table I** | 3-Task All-in-One | Denoising: BSD400 + WED → CBSD68 (`σ ∈ {15, 25, 50}`); Dehazing: RESIDE → SOTS outdoor; Deraining: Rain100L | 120 epochs (MoCE-IR protocol) | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | `L₁` (spatial + frequency domains) | PSNR / SSIM |
-| **Table II** | 5-Task All-in-One | 3-Task (`σ=25` for denoising) + Deblurring: GoPro + Low-Light: LOL (InstructIR protocol) | 120 epochs (MoCE-IR protocol) | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | `L₁` (spatial + frequency domains) | PSNR / SSIM |
-| **Table III** | CDD11 Composite | 11 categories: 4 single (`l, h, r, s`), 5 double, 2 triple (OneRestore protocol) | 150 epochs (MoCE-IR protocol) | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | `L₁` (spatial + frequency domains) | PSNR / SSIM |
-| **Table IV** | All-Weather | Snow100K (eval: S, L), RainDrop, Outdoor-Rain (TransWeather / Histoformer protocol) | 300,000 iterations (Histoformer protocol) | Following Histoformer experimental setup | Following Histoformer experimental setup | `L₁` (spatial + frequency domains) | PSNR / SSIM |
-| **Table V** | Real-World WeatherBench | 41,402 train / 600 test real-world images (dehazing, deraining, desnowing) | Same training configuration as MoCE-IR-protocol settings | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | `L₁` (spatial + frequency domains) | PSNR / SSIM / LPIPS |
-
-- **Framework & Hardware:** All experiments are implemented in **PyTorch** and run on **NVIDIA RTX 4090** GPUs.
+| Paper Table | Benchmark Setting | Training / Eval Datasets | Schedule | Batch / Crop / Aug. | Optimizer & LR | Metrics |
+|:---:|:---|:---|:---|:---|:---|:---|
+| **Table I** | 3-Task All-in-One | Denoising: BSD400 + WED → CBSD68 (`σ ∈ {15, 25, 50}`); Dehazing: RESIDE → SOTS outdoor; Deraining: Rain100L | 120 epochs (MoCE-IR protocol) | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | PSNR / SSIM |
+| **Table II** | 5-Task All-in-One | 3-Task (`σ=25` for denoising) + Deblurring: GoPro + Low-Light: LOL (InstructIR protocol) | 120 epochs (MoCE-IR protocol) | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | PSNR / SSIM |
+| **Table III** | CDD11 Composite | 11 categories: 4 single (`l, h, r, s`), 5 double, 2 triple (OneRestore protocol) | 150 epochs (MoCE-IR protocol) | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | PSNR / SSIM |
+| **Table IV** | All-Weather | Snow100K (eval: S, L), RainDrop, Outdoor-Rain (TransWeather / Histoformer protocol) | 300,000 iterations (Histoformer protocol) | Following Histoformer experimental setup | Following Histoformer experimental setup | PSNR / SSIM |
+| **Table V** | Real-World WeatherBench | 41,402 train / 600 test real-world images (dehazing, deraining, desnowing) | Same training configuration as MoCE-IR-protocol settings | Batch 32; `128×128` random crop; random H/V flips | AdamW (`β₁=0.9, β₂=0.999`), LR `2×10⁻⁴`, cosine decay | PSNR / SSIM / LPIPS |
 
 ---
 
