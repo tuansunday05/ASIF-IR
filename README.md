@@ -10,11 +10,11 @@
 
 ## Release and Update Plan
 
-- [✅] Quantitative benchmark tables and downloadable visual restoration results (**Tables I–V**) for cross-checking
-- [✅] Network architecture overview and high-level DFR / training configuration summary
+- [x] Quantitative benchmark tables and downloadable visual restoration results (**Tables I–V**) for cross-checking
+- [x] Network architecture overview and high-level DFR / training configuration summary
 - [ ] Complete ASIF-IR and DFR module source code *(upon acceptance)*
 - [ ] Training, evaluation, and complexity benchmarking scripts with per-setting configs *(upon acceptance)*
-- [✅] Standard training and evaluation benchmark protocols across all five settings
+- [x] Standard training and evaluation benchmark protocols across all five settings
 - [ ] Complete model source code and configuration files *(upon acceptance)*
 - [ ] Training, evaluation, and complexity benchmarking scripts *(upon acceptance)*
 - [ ] Pre-trained model weights for all five benchmark settings *(upon acceptance)*
